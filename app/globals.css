@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --rose-pink: #D85C83;
+  --blush-pink: #E8A0B8;
+  --dusty-rose: #C98A9F;
+  --rose-gold: #B76E79;
+  --bg-primary: #FFF4F7;
+  --bg-light: #FFE8EF;
+  --deep-wine: #5A2638;
+  --gold: #D4AF6A;
+  --gold-glow: #F3E5AB;
+
+  --font-cinzel: 'Cinzel Decorative', serif;
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-playfair: 'Playfair Display', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--deep-wine);
+  font-family: var(--font-sans);
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--bg-primary);
+  color: var(--deep-wine);
+}
+
+::selection {
+  background-color: #D85C83;
+  color: #ffffff;
+}
+
+/* Custom Typography Helpers */
+.font-cinzel {
+  font-family: var(--font-cinzel);
+}
+
+.font-cormorant {
+  font-family: var(--font-cormorant);
+}
+
+.font-playfair {
+  font-family: var(--font-playfair);
+}
+
+.font-sans-custom {
+  font-family: var(--font-sans);
+}
+
+/* Custom Shimmer & Gold Gradients */
+.gold-text-gradient {
+  background: linear-gradient(135deg, #D4AF6A 0%, #F5E0B3 50%, #B76E79 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wine-text-gradient {
+  background: linear-gradient(135deg, #5A2638 0%, #8C3A56 50%, #D85C83 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border {
+  border: 1px solid rgba(212, 175, 106, 0.4);
+}
+
+.rose-gold-shadow {
+  box-shadow: 0 10px 30px -10px rgba(183, 110, 121, 0.25);
+}
+
+.temple-glow {
+  box-shadow: 0 0 50px rgba(212, 175, 106, 0.3), inset 0 0 30px rgba(212, 175, 106, 0.2);
+}
+
+/* Animations */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 12px rgba(255, 180, 50, 0.9));
+  }
+  25% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 18px rgba(255, 200, 80, 1));
+  }
+  50% {
+    transform: scale(0.95) rotate(-2deg);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 10px rgba(255, 160, 30, 0.8));
+  }
+  75% {
+    transform: scale(1.04) rotate(1deg);
+    opacity: 0.98;
+    filter: drop-shadow(0 0 15px rgba(255, 190, 60, 0.95));
+  }
+}
+
+.animate-flame {
+  animation: flameFlicker 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF4F7;
+}
+::-webkit-scrollbar-thumb {
+  background: #C98A9F;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B76E79;
+}
